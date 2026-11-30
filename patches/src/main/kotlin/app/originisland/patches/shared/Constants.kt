@@ -103,4 +103,24 @@ internal object Constants {
             )
         )
     )
+
+    val COMPATIBILITY_OCTAVE = Compatibility(
+        name = "Octave",
+        packageName = "com.octave.app",
+        apkFileType = ApkFileType.APK_REQUIRED,
+        appIconColor = 0x7C4DFF,
+        targets = listOf(
+            // The patch hooks Android framework media session calls and the playback service,
+            // which the app does not obfuscate, so it is expected to work with other versions too.
+            AppTarget(
+                version = null,
+                minSdk = 26,
+                isExperimental = true
+            ),
+            AppTarget(
+                version = "Public Version 1.10.1",
+                minSdk = 26
+            )
+        )
+    )
 }
